@@ -8,7 +8,7 @@
     – topics-daten.js muss vorher geladen sein (definiert TOPICS_DATEN)
     – topics.css und timeline.css müssen eingebunden sein
 
-  Kein fetch() nötig – funktioniert direkt per file:// ohne Webserver.
+  
 
   Benötigte Elemente im HTML:
     <div id="topics-layout">
@@ -172,25 +172,7 @@ function topicWaehlen(topic, node) {
 function barchart(topic) {
   document.getElementById('barchart-titel').textContent = topic.label;
 
-  /*
-    words kann zwei Formate haben:
-      a) einfache Strings:  ["markt", "handel", …]
-      b) Objekte mit Score: [{word:"markt", score:0.042}, …]
-    Hier wird auf ein einheitliches internes Format normalisiert:
-    { word, score, geschaetzt }. geschaetzt=true bedeutet: kein
-    echter Score vorhanden, Länge basiert nur auf dem Rang.
-  */
-  const roh = topic.words.slice(0, TOP_N_WORDS);
-  const hatScores = roh.length > 0 && typeof roh[0] === 'object' && 'score' in roh[0];
-
-  const words = hatScores
-    ? roh.map(w => ({ word: w.word, score: w.score, geschaetzt: false }))
-    : roh.map((w, i) => ({
-        word: typeof w === 'string' ? w : w.word,
-        score: roh.length - i,       /* absteigender Platzhalterwert */
-        geschaetzt: true
-      }));
-
+  const words  = topic.words.slice(0, TOP_N_WORDS);
   const wrap   = document.getElementById('barchart-wrap');
   const breite = wrap.clientWidth || 380;
   const m      = BAR_MARGIN;
@@ -214,30 +196,17 @@ function barchart(topic) {
     return;
   }
 
-  /* Hinweis, falls nur geschätzte Ränge statt echter Scores vorliegen */
-  if (words[0].geschaetzt) {
-    svg.append('text')
-      .attr('x', breite - m.right).attr('y', 12)
-      .attr('text-anchor', 'end')
-      .style('font-family', 'Georgia, serif')
-      .style('font-size', '10px')
-      .style('font-style', 'italic')
-      .style('fill', 'var(--ink2)')
-      .text('Rang geschätzt – keine Scores in den Daten');
-  }
-
   const g = svg.append('g')
     .attr('transform', `translate(${m.left},${m.top})`);
 
   const y = d3.scaleBand()
-    .domain(words.map(w => w.word))
+    .domain(words)
     .range([0, innenH])
     .padding(0.3);
 
-  /* X-Skala: Domäne reicht von 0 bis zum höchsten Score in dieser Liste */
   const x = d3.scaleLinear()
-    .domain([0, d3.max(words, w => w.score)])
-    .range([0, innenB]);
+    .domain([0, words.length])
+    .range([innenB, 0]);
 
   g.append('g')
     .attr('class', 'achse')
@@ -249,26 +218,11 @@ function barchart(topic) {
     .join('rect')
     .attr('class', 'wort-balken')
     .attr('x', 0)
-    .attr('y', d => y(d.word))
-    .attr('width', d => x(d.score))
+    .attr('y', d => y(d))
+    .attr('width', (d, i) => x(i))
     .attr('height', y.bandwidth())
     .attr('fill', topicFarbe(topic.id))
     .attr('opacity', (d, i) => 1 - i * (0.55 / words.length));
-
-  /* Score-Wert am Balkenende anzeigen, wenn echte Scores vorliegen */
-  if (!words[0].geschaetzt) {
-    g.selectAll('.wort-score')
-      .data(words)
-      .join('text')
-      .attr('class', 'wort-score')
-      .attr('x', d => x(d.score) + 6)
-      .attr('y', d => y(d.word) + y.bandwidth() / 2)
-      .attr('dy', '0.35em')
-      .style('font-family', 'Georgia, serif')
-      .style('font-size', '10px')
-      .style('fill', 'var(--ink2)')
-      .text(d => d.score.toFixed(3));
-  }
 }
 
 /* ── Dokumentenliste ── */
