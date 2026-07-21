@@ -1,0 +1,140 @@
+/*
+  karte.css
+  Styles für die Leaflet-Kartendarstellung.
+  Setzt timeline.css voraus (CSS-Variablen).
+*/
+
+
+
+/* ── Karten-Container ── */
+#karte-wrap {
+  margin: 2rem 0;
+}
+
+#karte img {
+  max-width: none;
+  max-height: none;
+}
+
+#karte {
+  width: 100%;
+  height: 500px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  z-index: 0;   /* verhindert Konflikte mit Bootstrap-Navbar */
+}
+
+/* ── Legende ── */
+#karte-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+  font-size: .75rem;
+  color: var(--ink2);
+  align-items: center;
+}
+
+.kl-punkt {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: .3rem;
+  vertical-align: middle;
+  border: 2px solid rgba(0,0,0,.2);
+}
+
+/* ── Leaflet-Popup überschreiben ── */
+.leaflet-popup-content-wrapper {
+  font-family: 'Georgia', serif;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+  max-width: 320px;
+}
+
+.leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+/* ── Popup-Inhalt ── */
+.karte-popup-header {
+  padding: .75rem 1rem .5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.karte-popup-header h3 {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .2rem;
+}
+
+.karte-popup-header .typ-tag {
+  font-size: .7rem;
+  background: var(--tag-bg, #e8e2d4);
+  color: var(--tag-ink, #5a5850);
+  padding: .1rem .4rem;
+  border-radius: 2px;
+  display: inline-block;
+  margin-right: .3rem;
+}
+
+.karte-popup-header .geonames-link {
+  font-size: .7rem;
+  color: var(--ink2);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: .1rem .35rem;
+}
+
+.karte-popup-header .geonames-link:hover {
+  background: var(--hover);
+}
+
+.karte-popup-docs {
+  padding: .5rem 1rem .75rem;
+}
+
+.karte-popup-docs .dok-leer {
+  font-size: .8rem;
+  color: var(--ink2);
+  padding: .25rem 0;
+}
+
+.karte-popup-doc {
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .8rem;
+}
+
+.karte-popup-doc:last-child {
+  border-bottom: none;
+}
+
+.karte-popup-doc .datum {
+  font-size: .7rem;
+  color: var(--ink2);
+  display: block;
+  margin-bottom: .15rem;
+}
+
+.karte-popup-doc h4 {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .1rem;
+}
+
+.karte-popup-doc a {
+  font-size: .75rem;
+  color: var(--accent);
+  text-decoration: underline;
+}

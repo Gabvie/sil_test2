@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng"
+            type="application/xml"
+            schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AT_WBR_1627964_ref.xml">
+
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Brief an Franz Servaes. London, 11. 5. 1913</title>
+        
+      </titleStmt>
+
+      
+
+      <publicationStmt>
+        <p>Beispieledition Briefwechsel Sil Vara für die Übung "Digital Editions und Textanalyse"</p>
+      </publicationStmt>
+
+      <sourceDesc>
+      
+          <p>Wienbibliothek digital</p>
+          <p>urn:nbn:at:AT-WBR-1627964</p>
+        
+        
+
+          
+
+          
+
+          
+      </sourceDesc>
+    </fileDesc>
+
+
+    <profileDesc>
+      <correspDesc>
+        <correspAction type="sent">
+          <persName ref="#pe0001">Silberer, Geza</persName>
+          <settlement ref="#pl0001">London</settlement>
+          <date when="1913-05-11">11. März 1913</date>
+        </correspAction>
+        <correspAction type="received">
+          <persName ref="#pe0002">Servaes, Franz</persName>
+          <settlement ref="#pl0003">Wien</settlement>
+        </correspAction>
+      </correspDesc>
+      
+      
+    </profileDesc>
+
+    
+  </teiHeader>
+
+  
+  <text>
+    <body>
+      <div type="letter">
+
+        <opener>
+          <note type="archival" place="top-left" hand="#h_red"
+                facs="#z_signatur">1 N 137.167</note>
+
+          <dateline facs="#z_kopf">
+
+            
+            <seg type="sender-name" facs="#z_name" rend="printed bold">
+              <persName ref="#silvara">G. Sil-Vara.</persName>
+            </seg>
+
+            <seg type="role" facs="#z_rolle" rend="printed">
+              Literary Correspondent of the
+            </seg>
+
+            
+            <seg type="affiliations" facs="#z_zeitungen" rend="printed">
+              <orgName ref="#nfp">"Neue Freie Presse," Vienna.</orgName><lb/>
+              <orgName ref="#berliner_morgenpost">"Berliner Morgenpost," Berlin.</orgName><lb/>
+              <orgName ref="#berliner_zeitung">"Berliner Zeitung a.M." Berlin.</orgName><lb/>
+              <orgName ref="#schaubuehne">"Die Schaubühne" ("The Stage,") Berlin.</orgName><lb/>
+              <orgName ref="#hamburger_nachrichten">"Hamburger Nachrichten".</orgName>
+            </seg>
+
+            <seg type="membership" facs="#z_member" rend="printed small">
+              Member of the Society of Foreign Journalists.
+            </seg>
+
+            <!-- Telegramm-Adresse (gedruckt, rechts; "Norland" durchgestrichen) -->
+            <seg type="telegrams" facs="#z_telegramm" rend="printed">
+              Telegrams: „Rhythmus
+              <del rend="overstrike">Norland</del>,
+              London."
+            </seg>
+
+            <!-- Aktuelle Adresse (gedruckt) -->
+            <address>
+              <addrLine facs="#z_adr_aktuell" rend="printed">
+                35 Ossington Street, W.
+              </addrLine>
+              <!-- Frühere Adresse 1 (gedruckt, durchgestrichen) -->
+              <addrLine facs="#z_adr_alt1" rend="printed">
+                <del rend="overstrike">4 St. Ann's Villas,</del>
+              </addrLine>
+              <!-- Frühere Adresse 2 (gedruckt, durchgestrichen) -->
+              <addrLine facs="#z_adr_alt2" rend="printed">
+                <del rend="overstrike">Holland Park, W.</del>
+              </addrLine>
+            </address>
+
+            <!-- Bibliotheksstempel -->
+            <stamp xml:id="stamp_wsb" facs="#z_stempel">
+              <orgName>Wiener Stadtbibliothek</orgName>
+            </stamp>
+
+            <!-- Ort und Datum (handschriftlich) -->
+            <seg type="placedate" facs="#z_datumfeld">
+              <placeName ref="#london" rend="#h_ink">London</placeName>,
+              <date when="1913-05-11" rend="#h_ink">11. Mai 1913</date>
+            </seg>
+
+          </dateline>
+
+          <salute facs="#z_anrede">
+            Lieber Doktor <persName ref="#servaes">Servaes</persName>,
+          </salute>
+        </opener>
+
+        <pb n="1" facs="#facs_001"/>
+
+        <p facs="#z_text">
+          herzlichen Dank für Ihre Praterstudie, die mir ausserordentlich gut<lb/>
+          gefallen hat.
+        </p>
+
+        <p>
+          Mit Ihrem Stück habe ich hier noch gar nichts erreicht,leider. Die<lb/>
+          Direktoren,denen ich die Grundidee skizzirt habe,wollen momentan von<lb/>
+          Suffragettenstücken–ob für oder dagegen– nichts wissen. Und aufrichtig,man<lb/>
+          kann ihnen in diesen Zeitläufen nicht so unrecht geben. Denn das wenigste,<lb/>
+          was so einem armen unschuldigen Direktor jetzt passiren kann,ist,dass man<lb/>
+          ihm sein Theater bei Tag in die Luft sprengt. (Wo doch die Bombe eigentlich<lb/>
+          in <placeName ref="#Weidlingau">Weidlingau</placeName> platzen sollte – – aber vielleicht besorgt das dann die
+          <persName ref="#ethel_smyth">Ethel<lb/>
+          Smythe</persName>)
+          <note type="editorial" resp="#bearbeiter">
+            Ethel Smyth (1858–1944), englische Komponistin und militante
+            Suffragette; Weidlingau ist ein Ort bei Wien, wohl ironische Anspielung.
+          </note>
+        </p>
+
+        <p>
+          Ich kenne auch einen
+          <subst hand="#h_ink">
+            <del rend="unmarked"> </del><!-- Leerzeichen vor "englischen" fehlt im Original -->
+            <add place="inline"/>
+          </subst>englischen Autor, der
+          <subst hand="#h_ink">
+            <del rend="unmarked">h</del>
+            <add place="over">h</add>
+          </subst>ie und da deutsche Stücke<lb/>
+          übersetzt,aber da er von meinen Erfahrungen bei den Direktoren hörte,will<lb/>
+          er auch nicht das Risiko der Übersetzungsarbeit auf sich nehmen. Es wird<lb/>
+          uns wohl nichts übrig bleiben, als ein wenig zuzuwarten. Vielleicht ändert<lb/>
+          sich hier die Situation,vielleicht finde ich doch einen mutigen Manager<lb/>
+          und hoffentlich haben Sie bald in Deutschland eine Annahme oder gar Auf-<lb break="no"/>
+          führung und dann vereinfacht sich ja die Sache automatisch. Jedenfalls<lb/>
+          passe ich auf und werde meine Möglichstes tun. Leicht wird's nicht sein, das<lb/>
+          muss ich Ihnen gleich als Warnung sagen,denn es besteht hier überhaupt die<lb/>
+          Tendenz alles was vom Ausland kommt,etwas von der Seite anzusehen. Aber<lb/>
+          verlieren wir die Hoffnung nicht, denn, wie
+          <persName ref="#shaw">Shaw</persName>
+          sagt:
+          <q xml:lang="en">One never can tell.</q>
+          <note type="editorial" resp="#bearbeiter">„You never can tell" ist Titel und Motto eines
+            Theaterstücks von George Bernhard Shaw (1897).</note>
+        </p>
+
+        <closer facs="#z_gruss #z_unterschrift">
+          <salute>
+            Herzliche Grüsse an Ihre liebe Familie und Sie<lb/>
+            sehr ergeben Ihr
+          </salute>
+          <signed hand="#h_ink" facs="#z_unterschrift">
+            <persName ref="#silvara">Sil Vara</persName>
+          </signed>
+        </closer>
+
+      </div>
+    </body>
+  </text>
+
+ 
+</TEI>

@@ -1,0 +1,242 @@
+/*
+  topics.css
+  Styles für die BERTopic-Visualisierung.
+  Setzt timeline.css voraus (CSS-Variablen).
+*/
+
+/* ── Layout ── */
+#topics-wrap {
+  margin: 2rem 0;
+}
+
+#topics-wrap h2 {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Zweispaltiges Layout ab mittlerer Breite ── */
+#topics-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 700px) {
+  #topics-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Bubble-Chart ── */
+#bubble-wrap {
+  position: relative;
+}
+
+#bubble-wrap h2 { margin-bottom: .75rem; }
+
+#bubble-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bubble {
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.bubble circle {
+  transition: opacity .15s;
+}
+
+.bubble:hover circle,
+.bubble.aktiv circle {
+  opacity: .85;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bubble text {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  fill: #fff;
+  pointer-events: none;
+  user-select: none;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.bubble.inaktiv circle {
+  opacity: .25;
+}
+
+/* ── Barchart ── */
+#barchart-wrap h2 { margin-bottom: .75rem; }
+
+#barchart-titel {
+  font-size: .8rem;
+  color: var(--ink2);
+  margin-bottom: .5rem;
+  min-height: 1.2em;
+  font-style: italic;
+}
+
+#barchart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wort-balken {
+  transition: opacity .15s;
+}
+
+.wort-balken:hover {
+  opacity: .8;
+}
+
+.achse text {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  fill: var(--ink2);
+}
+
+.achse line,
+.achse path {
+  stroke: var(--line);
+}
+
+/* ── Dokumentenliste ── */
+#topics-dok-liste {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+  display: none;
+}
+
+#topics-dok-liste.sichtbar {
+  display: block;
+}
+
+#topics-dok-liste h3 {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.tdok-eintrag {
+  display: flex;
+  gap: 1rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.tdok-eintrag:last-child { border-bottom: none; }
+
+.tdok-datum {
+  font-size: .75rem;
+  color: var(--ink2);
+  flex-shrink: 0;
+  width: 110px;
+}
+
+.tdok-inhalt h4 {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .15rem;
+}
+
+.tdok-inhalt .prob {
+  font-size: .7rem;
+  color: var(--ink2);
+}
+
+.tdok-inhalt a {
+  font-size: .75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  display: inline-block;
+  margin-top: .2rem;
+}
+
+/* ── Topic-Verlauf (Stacked Bar Chart pro Jahr) ── */
+#topics-verlauf-wrap {
+  margin-top: 2.5rem;
+}
+
+#topics-verlauf-wrap h2 {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+#topics-verlauf-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: 1rem;
+  font-size: .75rem;
+  color: var(--ink2);
+}
+
+#topics-verlauf-legende span {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity .15s;
+}
+
+#topics-verlauf-legende span.inaktiv {
+  opacity: .35;
+}
+
+.tv-legende-punkt {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+#verlauf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tv-segment {
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.tv-segment:hover {
+  opacity: .8;
+}
+
+.tv-segment.gedimmt {
+  opacity: .2;
+}
+
+.tv-jahr-label {
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  fill: var(--ink2);
+}
+
+.wort-score {
+  user-select: none;
+}

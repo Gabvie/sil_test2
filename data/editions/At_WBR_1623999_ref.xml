@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng"
+            type="application/xml"
+            schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AT_WBR_1623999_ref.xml">
+
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Brief von Sil Vara an [Franz Servaes?], London, 24. 4. 1908</title>
+        
+      </titleStmt>
+
+      
+
+
+      <publicationStmt>
+        <p>Beispieledition Briefwechsel Sil Vara für die Übung "Digital Editions for Advanced Learners"</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Wienbibliothek digital</p>
+        <p>urn:nbn:at:AT-WBR-1623999</p>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <correspDesc>
+        <correspAction type="sent">
+          <persName ref="#silvara">Sil Vara</persName>
+          <placeName ref="#london">London</placeName>
+          <date when="1908-04-24"/>
+        </correspAction>
+        <correspAction type="received">         
+          <persName ref="#servaes" cert="medium" evidence="conjecture">
+            Franz Servaes
+          </persName>
+        </correspAction>
+      </correspDesc>
+      <langUsage>
+        <language ident="de">Deutsch</language>
+      </langUsage>
+    </profileDesc>
+
+    
+  </teiHeader>
+
+  <!-- ============================================================
+       FAKSIMILE  –  2000 × 2464 px
+       ============================================================ -->
+  <facsimile>
+    <surface xml:id="facs_001" n="1">
+      <desc>Seite 1 – Adresse, Datum, Text, Unterschrift (kein vorgedruckter Briefkopf)</desc>
+      <graphic url="5392538.jpg" mimeType="image/jpeg"
+               width="2000px" height="2464px"/>
+
+      <!-- Archivsignatur -->
+      <zone xml:id="z_signatur"    type="archival-shelfmark"
+            ulx="55"  uly="30"   lrx="380" lry="90"/>
+
+      <!-- Adresse + Datum (maschinenschriftlich, oben rechts) -->
+      <zone xml:id="z_adresse"
+            ulx="820" uly="30"   lrx="1945" lry="100"/>
+      <zone xml:id="z_datum"
+            ulx="820" uly="100"  lrx="1945" lry="155"/>
+
+      <!-- Bibliotheksstempel -->
+      <zone xml:id="z_stempel"    type="stamp"
+            ulx="560" uly="50"   lrx="820"  lry="250"/>
+
+      <!-- Anrede -->
+      <zone xml:id="z_anrede"
+            ulx="55"  uly="270"  lrx="1945" lry="340"/>
+
+      <!-- Brieftext -->
+      <zone xml:id="z_text"
+            ulx="55"  uly="340"  lrx="1945" lry="1900"/>
+
+      <!-- Grußformel -->
+      <zone xml:id="z_gruss"
+            ulx="55"  uly="1900" lrx="1945" lry="1990"/>
+
+      <!-- Unterschrift -->
+      <zone xml:id="z_unterschrift"
+            ulx="500" uly="1990" lrx="1500" lry="2350"/>
+    </surface>
+  </facsimile>
+
+  <!-- ============================================================
+       TEXT
+       ============================================================ -->
+  <text>
+    <body>
+      <div type="letter">
+
+        <opener>
+          <note type="archival" place="top-left" hand="#h_red"
+                facs="#z_signatur">1 N 137.92</note>
+
+          <stamp xml:id="stamp_wsb" facs="#z_stempel">
+            <orgName>Wiener Stadtbibliothek</orgName>
+          </stamp>
+
+          <!-- Adresse und Datum: hier kein vorgedruckter Briefkopf,
+               daher einfache <dateline> ohne <seg type="letterhead"> -->
+          <dateline>
+            <address facs="#z_adresse">
+              <addrLine>17, Granville Place, Portman Square, W.</addrLine>
+            </address>
+            <placeName ref="#london" facs="#z_datum">London</placeName>,
+            <date when="1908-04-24" facs="#z_datum">24. April 1908.</date>
+          </dateline>
+
+          <salute facs="#z_anrede">Lieber Herr Doktor,</salute>
+        </opener>
+
+        <pb n="1" facs="#facs_001"/>
+
+        <p facs="#z_text">
+          be<subst><del>*</del><add place="inline" hand="#h_ink">st</add></subst>en
+          
+          Dank für Ihren Brief und die rasche Placirung meines<lb/>
+          letzten Feuilletons. Herr
+          <persName ref="#benedikt">Benedikt</persName>
+          scheint ja in überaus gnädiger Laune zu sein ?!<lb/>
+          Könnten Sie diese Stimmung nicht benützen und vielleicht noch das
+          <title level="a">„Schloss Windsor"</title><lb/>
+          an einem Montag Nachmittag einschmuggeln ? – – –
+          Bitte möchten Sie mir auch gelegentl.<lb/>
+          mitteilen,
+          <hi rend="underline" hand="#h_ink">wer</hi>
+          die grossen Striche in dem „engl. Nationaltheater" gemacht hat. Ich<lb/>
+          habe ja schliesslich nichts dagegen, wenn Platzmangel ist ( denn um etwas Anstössiges<lb/>
+          oder Unliebsames kann es sich ja doch unmöglich gehandelt haben ) aber es wäre mir<lb/>
+          sehr recht,wenn wenigstens in solchen Fällen <subst><del>U</del><add>Ü</add></subst>berg<del>e</del>änge geschaffen würden. Es genügt<lb/>
+          ja oft ein Wort,wie z.B. <add>"</add>Nun aber ", oder „ Jedenfalls " oder dergleichen. Wenn man <add>aber</add>
+    
+          einfach ein p<subst hand="#h_ink"><del rend="unmarked">*</del><add place="over">a</add></subst>ar
+          Sätze herausnimmt und dann im M.S. fortfährt,so entsteht ein leerer<lb/>
+          Raum, der den Autor wie eine Ohrfeige trifft.
+        </p>
+
+        <p>
+          <subst><del>U</del><add>Ü</add></subst>ber Ihr Wiener Buch<note>Franz Servaes: Wien. Briefe an eine Freundin in Berlin. Klinkhardt &amp; Biermann: Leipzig, 1908</note> freue ich mich schon sehr. Selbstverständlich bin ich<lb/>
+          gern bereit, darüber in der
+          <orgName ref="#nfp">N.F.P.</orgName>
+          zu schreiben
+          
+          <del>*</del>– wenn man mich lässt. So z.B. liegt<lb/>
+          meine Besprechung des Romans von der
+          <persName ref="#paul_althof">Paul Althof</persName>
+          schon seit langer,l<subst><del>**</del><add place="above" hand="#h_ink">an</add></subst>ger
+          Zeit in<lb/>
+          der Redaktion; erschienen ist aber<add>,</add> viel später<add>,</add> die Kritik der
+          <persName ref="#segantini">Segantini</persName>.
+          <lb/>
+          Das Buch eines Deutschen über Wien hat gewiss einen pikanten Reiz und ich denke mir,<lb/>
+          dass in Ihrer Behandlung da etwas sehr Hübsches,Originelles entstanden ist. –  Ich<lb/>
+          hoffe, Sie werden mir aber auch Ihren Roman nicht vorenthalten.
+        </p>
+
+        <p>
+          Nun zur
+          <title level="a">„Alice"</title>.
+          Die <add>erste</add> deutsche
+          Ausgabe in der Übersetzung von
+          <persName ref="#zimmermann">Antonie Zimmermann</persName><lb/>
+          erschien bei
+          <orgName ref="#macmillan">Macmillan &amp; Co.</orgName>
+          in
+          <placeName ref="#london">London</placeName>
+          im Jahre 1869,gedruckt jedoch in
+          <placeName ref="#leipzig">Leipzig</placeName>
+          bei<lb/>
+          <orgName ref="#breitkopf">Breitkopf und Härtel</orgName>.
+          Wie die jetzigen
+          <subst hand="#h_ink"><del rend="unmarked">*</del><add place="over">V</add></subst>erleger
+          <orgName ref="#heinemann">Heinemann</orgName>
+          in
+          <placeName ref="#london">London</placeName>
+          mir mitteilen<add>,</add><lb/>
+          stehen sie wegen einer <hi rend="underlined">deutschen Neu<subst hand="#h_ink"><del rend="unmarked">*</del><add place="over">au</add></subst>sgabe
+          mit den
+          <persName ref="#rackham">Rackham</persName><add>´</add>schen</hi> Illustrationen mit<lb/>
+          einigen deutschen Firmen in Unterhandlungen,die jedoch noch nicht zu
+          <subst hand="#h_ink"><del rend="unmarked">*</del><add place="over">E</add></subst>nde
+          gediehen<lb/>
+          sind. Ich sende Ihnen heute daher eine englische Copy des Buches und freue mich,<lb/>
+          Ihre Bibliothek damit bereichern zu können. Ich weiss nicht wieso, aber die <persName ref="#rackham">Rackham</persName>s<add place="inline" hand="#h_ink">che</add><lb/>
+          Alice hat mich vom ersten Moment an Ihre Erstgeborene erinnert. Nun ist sie ja über<lb/>
+          dieses Buch schon weit hinaus,aber hoffentlich macht es ihr doch Spass, ein b<subst hand="#h_ink"><del rend="unmarked">*</del><add place="over">i</add></subst>sschen<lb/>
+          darin zu blättern.
+        </p>
+
+        <closer facs="#z_gruss #z_unterschrift">
+          <salute facs="#z_gruss">
+            Herzliche Grüsse   von Ihrem ergebenen
+          </salute>
+          <signed hand="#h_ink" facs="#z_unterschrift">
+            <persName ref="#silvara">Sil Vara</persName>
+          </signed>
+        </closer>
+
+      </div>
+    </body>
+  </text>
+
+  
+
+</TEI>

@@ -119,6 +119,10 @@ input:checked+.i-slider:before {
   background-color: #EF9FFF;
 }
 
+.del {  
+  display: inline-block;
+}
+
 .badge-item {
   border-radius: 0.25rem;
 }

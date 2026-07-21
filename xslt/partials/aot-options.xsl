@@ -45,6 +45,9 @@
                 <li class="dropdown-item">
                     <annotation-slider opt="org"></annotation-slider>
                 </li>
+                <li class="dropdown-item" style="border-top: 5px dashed lightgrey !important;">
+                    <annotation-slider opt="del"></annotation-slider>
+                </li>
             </ul>                                                    
         </div>
         

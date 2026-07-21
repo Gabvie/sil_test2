@@ -24,7 +24,12 @@
         <abbr title="unclear"><xsl:apply-templates/></abbr>
     </xsl:template>
     <xsl:template match="tei:del">
-        <del><xsl:apply-templates/></del>
+        
+        <span class="deletions entity" id="{@xml:id}" data-bs-toggle="modal" data-bs-target="">
+                            <del><xsl:apply-templates/></del>
+        </span>
+        
+    
     </xsl:template>
     <xsl:template match="tei:cit">
         <cite><xsl:apply-templates/></cite>
@@ -37,6 +42,9 @@
     </xsl:template>
     <xsl:template match="tei:lb">
         <br/>
+    </xsl:template>
+    <xsl:template match="tei:opener">
+        <p><xsl:apply-templates/></p>
     </xsl:template>
 
     <xsl:template match="tei:note">
@@ -136,6 +144,7 @@
             <xsl:apply-templates/>
         </xsl:element>
     </xsl:template>
+
     <xsl:template match="tei:rs">
         <xsl:choose>
             <xsl:when test="count(tokenize(@ref, ' ')) > 1">

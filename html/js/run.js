@@ -82,6 +82,24 @@ var editor = new LoadEditor({
             all: false,
             class: "features-1",
           },
+          
+        },
+        {
+          opt: "del",
+          color: "red",
+          title: "Deletions",
+          html_class: "deletions",
+          css_class: "del",
+          chg_citation: "citation-url",
+          hide: {
+            hidden: false,
+            class: "deletions .entity",
+          },
+          features: {
+            all: false,
+            class: "features-1",
+          },
+          
         }
       ],
       span_element: {

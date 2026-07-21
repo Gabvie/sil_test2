@@ -1,0 +1,142 @@
+/*
+  diagramm.css
+  Styles für das Balkendiagramm und die Dokumentenliste.
+  Setzt timeline.css voraus (CSS-Variablen, .tl-tag, .tl-doc-panel etc.)
+*/
+
+/* ── Diagramm-Container ── */
+#diagramm-wrap {
+  margin: 2rem 0;
+}
+
+#diagramm-wrap h2 {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  font-weight: 400;
+  margin-bottom: 1.25rem;
+}
+
+#diagramm svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── Balken ── */
+.bar {
+  fill: var(--accent);
+  opacity: .75;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.bar:hover,
+.bar.aktiv {
+  opacity: 1;
+}
+
+/* ── Achsen ── */
+.achse text {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  fill: var(--ink2);
+}
+
+.achse line,
+.achse path {
+  stroke: var(--line);
+}
+
+.achse-y text { text-anchor: end; }
+
+/* ── Tooltip ── */
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .35rem .6rem;
+  font-family: 'Georgia', serif;
+  font-size: .75rem;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .1s;
+  z-index: 10;
+}
+
+/* ── Dokumentenliste unter dem Diagramm ── */
+#dokument-liste {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+#dokument-liste h3 {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.dl-eintrag {
+  display: flex;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.dl-eintrag:last-child {
+  border-bottom: none;
+}
+
+.dl-datum {
+  font-size: .75rem;
+  color: var(--ink2);
+  flex-shrink: 0;
+  width: 110px;
+}
+
+.dl-inhalt {
+  flex: 1;
+}
+
+.dl-inhalt h4 {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .2rem;
+}
+
+.dl-inhalt p {
+  font-size: .8rem;
+  color: var(--ink2);
+  line-height: 1.5;
+  margin-bottom: .3rem;
+}
+
+.dl-links {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: .3rem;
+}
+
+.dl-links a {
+  font-size: .75rem;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.dl-leer {
+  font-size: .85rem;
+  color: var(--ink2);
+  padding: 1rem 0;
+}
